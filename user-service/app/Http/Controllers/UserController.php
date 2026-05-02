@@ -34,4 +34,34 @@ class UserController extends Controller
 
         return response()->json($user, 201);
     }
+    public function update(Request $request, $id)
+{
+    $user = User::find($id);
+
+    if (!$user) {
+        return response()->json(['message' => 'User tidak ditemukan'], 404);
+    }
+
+    $request->validate([
+        'name' => 'required',
+        'email' => 'required|email'
+    ]);
+
+    $user->update($request->all());
+
+    return response()->json($user);
+}
+
+public function destroy($id)
+{
+    $user = User::find($id);
+
+    if (!$user) {
+        return response()->json(['message' => 'User tidak ditemukan'], 404);
+    }
+
+    $user->delete();
+
+    return response()->json(['message' => 'User berhasil dihapus']);
+}
 }
